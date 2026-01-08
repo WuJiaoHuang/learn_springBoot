@@ -10,4 +10,10 @@ public interface EmployeeMapper {
 
     @Select("select * from employee where id = #{id}")
     Employee selectById(Integer id);
+
+    void insert(Employee employee);
+
+    void updateById(Employee employee);
+
+    void deleteById(Integer id);
 }

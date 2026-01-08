@@ -36,4 +36,16 @@ public class EmployeeService {
         List<Employee> list = employeeMapper.selectAll();
         return PageInfo.of(list);
     }
+
+    public void add(Employee employee) {
+        employeeMapper.insert(employee);
+    }
+
+    public void update(Employee employee) {
+        employeeMapper.updateById(employee);
+    }
+
+    public void delete(Integer id) {
+        employeeMapper.deleteById(id);
+    }
 }

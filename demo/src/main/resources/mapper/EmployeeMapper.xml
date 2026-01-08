@@ -6,4 +6,15 @@
     <select id="selectAll" resultType="com.example.demo.entity.Employee">
         select * from employee
     </select>
+    <insert id="insert" parameterType="com.example.demo.entity.Employee">
+        insert into `employee` (name,sex,no,age,description)
+        values (#{name},#{sex},#{no},#{age},#{description})
+    </insert>
+    <update id="updateById" parameterType="com.example.demo.entity.Employee">
+        update `employee` set name = #{name},sex = #{sex}, no = #{no}, age= #{age},description = #{description}
+        where id = #{id}
+    </update>
+    <delete id="deleteById">
+        delete from `employee` where id = #{id}
+    </delete>
 </mapper>

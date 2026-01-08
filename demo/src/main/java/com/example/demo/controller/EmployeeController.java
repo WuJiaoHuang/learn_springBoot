@@ -54,4 +54,24 @@ public class EmployeeController {
 
     }
 
+
+    @PutMapping("/update")
+    public Result update(@RequestBody Employee employee){
+        employeeService.update(employee);
+        return Result.success();
+    }
+
+    @PostMapping("/addEmployee")
+    public Result add(@RequestBody Employee employee){
+        employeeService.add(employee);
+        return Result.success();
+    }
+
+
+    @DeleteMapping("delete/{id}")
+    public Result delete(@PathVariable Integer id ){
+        employeeService.delete(id);
+        return Result.success();
+    }
+
 }
